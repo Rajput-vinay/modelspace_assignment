@@ -14,7 +14,7 @@ const uploadController = async (req, res) => {
             data: {
                 name: req.file.originalname,
                 size: req.file.size,
-                url: `${req.protocol}://${req.get("host")}/uploads/${req.file.filename}`
+               url: `${req.protocol === "https" ? "https" : "https"}://${req.get("host")}/uploads/${req.file.filename}`,
             }
         });
 
